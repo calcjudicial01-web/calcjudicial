@@ -367,7 +367,7 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
 <header>
   <div class="header-badge">Ferramentas Gratuitas para Advogados</div>
   <h1>⚖️ Calc Judicial</h1>
-  <p class="subtitulo">Descubra em segundos se o seu caso atinge o teto do RPV, evite a impugnação da AGU testando seus índices antes do protocolo e acesse modelos de petição prontos para uso.</p>
+  <p class="subtitulo">Descubra em segundos se o seu caso atinge o teto do RPV, confira seus índices antes do protocolo e acesse modelos de petição prontos para uso.</p>
   <div class="status-bar" id="statusBar">
     <div class="status-item"><div class="status-dot loading" id="dot-selic"></div><span id="txt-selic">Carregando SELIC...</span></div>
     <div class="status-item"><div class="status-dot loading" id="dot-ipca"></div><span id="txt-ipca">Carregando IPCA...</span></div>
@@ -409,10 +409,10 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
           <select id="indice">
             <option value="selic">SELIC Simples Linear — padrão ProjefWeb (indébito tributário)</option>
             <option value="ipca">IPCA — IBGE (contratos em geral)</option>
-            <option value="ipcae">IPCA-E — IBGE (precatórios / EC 113/2021)</option>
+            <option value="ipcae">IPCA-E — IBGE (quando fixado na sentença)</option>
             <option value="igpm">IGP-M — FGV (aluguéis e contratos privados)</option>
             <option value="inpc">INPC — IBGE (benefícios previdenciários / JECs)</option>
-            <option value="ipca15">IPCA-15 — IBGE (matérias administrativas federais)</option>
+            <option value="ipca15">IPCA-15 — IBGE (quando fixado na sentença)</option>
             <option value="tr">TR — Banco Central (FGTS / financiamentos)</option>
           </select>
           <div class="field-hint" id="infoIndice">Aguardando carregamento das taxas...</div>
@@ -421,19 +421,20 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
       <div class="form-row">
         <div class="form-group">
           <label for="periodo_ini">Mês/Ano Inicial <span class="req">*</span>
-            <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Para indébito tributário: mês seguinte ao do pagamento indevido. Formato: mm/aaaa</span></span>
+            <span class="tip"><span class="tip-icon">?</span><span class="tip-box" id="tip_ini"></span></span>
           </label>
           <input type="text" id="periodo_ini" placeholder="mm/aaaa (ex: 05/2014)" maxlength="7" autocomplete="off">
           <div class="field-hint" id="hint_ini"></div>
         </div>
         <div class="form-group">
           <label for="periodo_fim">Mês/Ano Final <span class="req">*</span>
-            <span class="tip"><span class="tip-icon">?</span><span class="tip-box">Para indébito tributário: mês anterior à restituição (mais 1% no mês da restituição). Formato: mm/aaaa</span></span>
+            <span class="tip"><span class="tip-icon">?</span><span class="tip-box" id="tip_fim"></span></span>
           </label>
           <input type="text" id="periodo_fim" placeholder="mm/aaaa (ex: 06/2026)" maxlength="7" autocomplete="off">
           <div class="field-hint" id="hint_fim"></div>
         </div>
       </div>
+      <div class="field-hint" id="regraPeriodo" style="font-size:12px;color:var(--gray-600);margin:-4px 0 12px;line-height:1.6"></div>
       <div class="btn-row">
         <button class="btn-primary" onclick="executarCalculo()">⚖️ Calcular Atualização</button>
         <button class="btn-secondary" onclick="limparCalculo()">🗑 Limpar</button>
@@ -478,9 +479,8 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
       </div>
       <!-- BANNER TR -->
       <div class="banner-tr" id="bannerTR">
-        <span class="bt-tag">📊 Ação de FGTS?</span>
-        <p>A TR quase zerada corrói o patrimônio do trabalhador. Elaboramos planilhas completas de <strong>Revisão do FGTS pelo INPC</strong> — prontas para ajuizamento, com memória de cálculo técnica e auditável.</p>
-        <a class="btn-faixa" id="btnTREmail" href="#" style="background:var(--navy)">✉️ Solicitar Análise de Viabilidade</a>
+        <span class="bt-tag">📊 FGTS: o que o STF decidiu</span>
+        <p>Na <strong>ADI 5090</strong>, o STF fixou o IPCA como piso da remuneração das contas do FGTS, com efeitos a partir de 17/06/2024 e <strong>sem recomposição de perdas anteriores</strong>. O entendimento foi reafirmado em repercussão geral em 2026.</p>
       </div>
       <!-- FAIXA CONVERSÃO -->
       <div class="faixa-conv" id="faixaConv">
@@ -526,7 +526,7 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
       <a class="sa-card" id="card2" href="#" onclick="irParaAba('servicos');return false;"><div class="sa-icon ic-daa">📋</div><h4>Simulação pelas Retificadoras DAA/DIRF</h4><p>Metodologia exigida pelas contadorias para liquidações com isenção — separação correta por réu.</p><span class="sa-btn">Saiba mais →</span></a>
       <a class="sa-card" id="card3" href="#" onclick="irParaAba('servicos');return false;"><div class="sa-icon ic-militar">🎖️</div><h4>Auxílio-Movimentação &amp; HRA</h4><p>Cálculos para servidores, militares e embarcados (Petrobras, Transpetro) — natureza indenizatória.</p><span class="sa-btn">Saiba mais →</span></a>
       <a class="sa-card" id="card4" href="#" onclick="irParaAba('servicos');return false;"><div class="sa-icon ic-prev">💰</div><h4>CP Acima do Teto do INSS</h4><p>Apuração técnica de contribuições previdenciárias recolhidas indevidamente acima do teto do RGPS.</p><span class="sa-btn">Saiba mais →</span></a>
-      <a class="sa-card" id="card5" href="#" onclick="irParaAba('servicos');return false;"><div class="sa-icon ic-auditoria">🔍</div><h4>Auditoria de Planilhas / Impugnação da AGU</h4><p>Seu cálculo foi impugnado? Analisamos a planilha da AGU/INSS e elaboramos a manifestação técnica de resposta.</p><span class="sa-btn">Saiba mais →</span></a>
+      <a class="sa-card" id="card5" href="#" onclick="irParaAba('servicos');return false;"><div class="sa-icon ic-auditoria">🔍</div><h4>Auditoria de Planilhas / Impugnação da Fazenda</h4><p>Seu cálculo foi impugnado? Analisamos a planilha da PGFN, AGU ou INSS e elaboramos a manifestação técnica de resposta.</p><span class="sa-btn">Saiba mais →</span></a>
     </div>
   </div>
 
@@ -535,11 +535,11 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
     <h2>Como Funciona cada Índice</h2>
     <div class="cf-grid">
       <div class="cf-item"><div class="cf-icon">📐</div><h4>SELIC Simples Linear (ProjefWeb)</h4><p>Percentuais mensais somados diretamente. Aplicado uma vez sobre o principal. Base legal: art. 39, §4°, Lei 9.250/95.</p></div>
-      <div class="cf-item"><div class="cf-icon">🧮</div><h4>IPCA / IPCA-E / IGP-M / INPC / IPCA-15</h4><p>Índices de preços acumulados por produto composto — fator mensal multiplicado mês a mês. Metodologia matematicamente correta para esses índices.</p></div>
+      <div class="cf-item"><div class="cf-icon">🧮</div><h4>IPCA / IPCA-E / IGP-M / INPC / IPCA-15</h4><p>Índices de preços acumulados por produto composto — fator mensal multiplicado mês a mês. O IGP-M usa a série do Banco Central com 10 casas decimais (SGS 28655), não a taxa de 2 casas divulgada ao público. Pode haver diferença de centavos em relação à Calculadora do Cidadão, por arredondamento.</p></div>
       <div class="cf-item"><div class="cf-icon">📉</div><h4>TR (Taxa Referencial)</h4><p>Zerada de set/2017 a nov/2021. Voltou a registrar pequenas variações (~0,17% a.m. em 2026). Usada em FGTS e financiamentos imobiliários.</p></div>
-      <div class="cf-item"><div class="cf-icon">🏦</div><h4>Fonte dos dados</h4><p>Todos os percentuais são buscados em tempo real na API do Banco Central do Brasil (SGS), garantindo exatidão e atualização automática.</p></div>
+      <div class="cf-item"><div class="cf-icon">🏦</div><h4>Fonte dos dados</h4><p>Os percentuais e o salário mínimo são buscados na API do Banco Central do Brasil (SGS). Se ela estiver fora do ar, o site usa a última cópia salva neste navegador e informa a data.</p></div>
     </div>
-    <div class="cf-alerta"><strong>Por que a SELIC capitalizada é rejeitada?</strong> A SELIC capitalizada multiplica os fatores mensais — (1+i₁)×(1+i₂)×... — gerando resultado maior que o correto. A AGU e a PFN impugnam esses cálculos por violação ao art. 39, §4° da Lei 9.250/95. O ProjefWeb usa exclusivamente a soma simples.</div>
+    <div class="cf-alerta"><strong>Por que a SELIC capitalizada é rejeitada?</strong> A SELIC capitalizada multiplica os fatores mensais — (1+i₁)×(1+i₂)×... — gerando resultado maior que o correto. A PGFN impugna esses cálculos por violação ao art. 39, §4° da Lei 9.250/95. O ProjefWeb usa exclusivamente a soma simples.</div>
   </div>
 </div>
 
@@ -553,29 +553,24 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
       <p style="font-size:13px;color:var(--gray-600);margin-bottom:16px;line-height:1.7">Verifique se o valor da execução se enquadra como <strong>RPV</strong> (pagamento rápido) ou <strong>Precatório</strong> (fila longa). Válido para execuções contra a <strong>União Federal</strong>.</p>
       <div class="form-row">
         <div class="form-group"><label for="rpv_valor">Valor Total da Execução (R$) <span class="req">*</span></label><input type="text" id="rpv_valor" placeholder="Ex: 50.000,00" inputmode="decimal" autocomplete="off"></div>
-        <div class="form-group"><label for="rpv_tipo">Tipo de Beneficiário <span class="req">*</span></label>
-          <select id="rpv_tipo">
-            <option value="geral">Geral (até 60 salários mínimos)</option>
-            <option value="especial">Idoso (+60 anos) ou PCD (até 40 salários mínimos)</option>
-          </select>
-        </div>
+        <div class="form-group"><label>Salário mínimo considerado</label><div id="rpv_sm" style="padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:8px;background:var(--gray-50);font-size:14px">—</div></div>
       </div>
       <div class="btn-row"><button class="btn-primary" onclick="calcularRPV()">🏛️ Verificar Enquadramento</button><button class="btn-secondary" onclick="limparRPV()">🗑 Limpar</button></div>
       <div class="rpv-ok" id="rpvOk">
         <span class="rpv-badge-ok">✅ RPV</span>
         <div class="rpv-title">Requisição de Pequeno Valor</div>
-        <div class="rpv-desc">O valor está dentro do teto do RPV da União Federal. Pagamento em até 60 dias após o trânsito em julgado, sem entrar na fila de precatórios.</div>
+        <div class="rpv-desc">O valor está dentro do teto do RPV da União Federal. Pagamento em até 60 dias contados da entrega da requisição, sem entrar na fila de precatórios.</div>
         <div class="rpv-teto"><span class="rpv-teto-label">Teto RPV vigente (União)</span><span class="rpv-teto-valor" id="rpv_teto1">—</span></div>
-        <div class="nota-ast">* Válido para execuções contra a União Federal (art. 87 do ADCT). Para Estados e Municípios o teto pode variar — consulte a legislação local.</div>
+        <div class="nota-ast">* Válido para execuções contra a União Federal (art. 17, §1º, da Lei 10.259/2001): 60 salários mínimos, sem distinção por idade ou deficiência. Estados e Municípios têm limites próprios.</div>
       </div>
       <div class="rpv-prec" id="rpvPrec">
         <span class="rpv-badge-prec">⏳ Precatório</span>
         <div class="rpv-title">Pagamento via Precatório</div>
-        <div class="rpv-desc">O valor supera o teto do RPV da União Federal. O pagamento ocorrerá via Precatório, incluído no orçamento do exercício seguinte.</div>
+        <div class="rpv-desc">O valor supera o teto do RPV da União Federal. O pagamento ocorrerá via Precatório, incluído no orçamento conforme a data de apresentação (art. 100 da Constituição).</div>
         <div class="rpv-teto"><span class="rpv-teto-label">Teto RPV vigente (União)</span><span class="rpv-teto-valor" id="rpv_teto2">—</span></div>
         <div class="rpv-teto" style="margin-top:7px;background:var(--red-bg)"><span class="rpv-teto-label">Excedente ao teto</span><span class="rpv-teto-valor" id="rpv_exc" style="color:var(--red)">—</span></div>
-        <div style="margin-top:10px;padding:10px 13px;background:white;border:1px solid var(--gray-200);border-radius:7px;font-size:12.5px;color:var(--gray-600)">💡 Em alguns casos é possível fracionar a execução por litisconsorte ou por período. Consulte o juízo da execução.</div>
-        <div class="nota-ast">* Válido para execuções contra a União Federal (art. 87 do ADCT). Para Estados e Municípios o teto pode variar.</div>
+        <div style="margin-top:10px;padding:10px 13px;background:white;border:1px solid var(--gray-200);border-radius:7px;font-size:12.5px;color:var(--gray-600)">💡 O exequente pode renunciar ao excedente para receber por RPV (art. 17, §4º, da Lei 10.259/2001). É vedado fracionar a execução para pagar parte por RPV e parte por precatório (§3º). Havendo litisconsortes, confira o enquadramento por beneficiário.</div>
+        <div class="nota-ast">* Válido para execuções contra a União Federal (art. 17, §1º, da Lei 10.259/2001): 60 salários mínimos, sem distinção por idade ou deficiência. Estados e Municípios têm limites próprios.</div>
       </div>
     </div>
   </div>
@@ -609,7 +604,7 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
   <div class="tool-card">
     <div class="tool-card-header"><h2>📈 Juros de Mora (1% a.m.)</h2><span class="badge-free">Gratuita</span></div>
     <div class="tool-card-body">
-      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px;line-height:1.7">Calcule juros de mora simples de 1% ao mês (art. 406 do Código Civil c/c art. 161, §1°, do CTN), aplicados separadamente da correção monetária quando determinado pela sentença.</p>
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px;line-height:1.7">Calcule juros simples de 1% ao mês, separados da correção monetária. <strong>Use apenas quando a sentença ou o contrato fixar 1% ao mês.</strong> Desde 30/08/2024, a taxa legal do art. 406 do Código Civil é a SELIC menos o IPCA (Lei 14.905/2024), e esta ferramenta não a calcula.</p>
       <div class="form-row">
         <div class="form-group"><label for="jm_valor">Valor Principal (R$) <span class="req">*</span></label><input type="text" id="jm_valor" placeholder="Ex: 15.500,00" inputmode="decimal" autocomplete="off"></div>
         <div class="form-group"><label for="jm_meses">Número de Meses <span class="req">*</span></label><input type="text" id="jm_meses" placeholder="Ex: 60" inputmode="numeric" autocomplete="off"></div>
@@ -650,16 +645,11 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
   <div class="tool-card">
     <div class="tool-card-header"><h2>🔢 Conversor UFIR → Real</h2><span class="badge-free">Gratuita</span></div>
     <div class="tool-card-body">
-      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px;line-height:1.7">Converta valores em UFIR (Unidade Fiscal de Referência) para Reais. A UFIR foi extinta em 27/10/2000, sendo convertida para R$ 1,0641 (Lei 9.973/2000). Útil para processos com valores históricos anteriores a 2001.</p>
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px;line-height:1.7">Converta valores em UFIR (Unidade Fiscal de Referência) para Reais. O valor depende do período. A UFIR foi extinta em outubro de 2000, quando valia R$ 1,0641. Útil para processos com valores históricos anteriores a 2001.</p>
       <div class="form-row">
         <div class="form-group"><label for="ufir_val">Valor em UFIR <span class="req">*</span></label><input type="text" id="ufir_val" placeholder="Ex: 1000,00" inputmode="decimal" autocomplete="off"></div>
         <div class="form-group"><label for="ufir_periodo">Período da UFIR <span class="req">*</span></label>
-          <select id="ufir_periodo">
-            <option value="2000">1994 a Out/2000 (extinção) — R$ 1,0641</option>
-            <option value="1999">1999 — R$ 1,0641</option>
-            <option value="1998">1998 — R$ 1,0641</option>
-            <option value="1997">1997 — R$ 1,0641</option>
-          </select>
+          <select id="ufir_periodo"></select>
         </div>
       </div>
       <div class="btn-row"><button class="btn-primary" onclick="calcularUFIR()">🔢 Converter</button><button class="btn-secondary" onclick="limparUFIR()">🗑 Limpar</button></div>
@@ -674,32 +664,14 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
   <div class="tool-card">
     <div class="tool-card-header"><h2>💵 Salário Mínimo Histórico</h2><span class="badge-free">Gratuita</span></div>
     <div class="tool-card-body">
-      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px">Tabela de referência com os valores do salário mínimo federal desde 1994. Útil para cálculos de RPV, benefícios previdenciários e correções históricas.</p>
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px">Tabela de referência com os valores do salário mínimo federal desde julho de 1994. Útil para cálculos de RPV, benefícios previdenciários e correções históricas.</p>
       <div style="overflow-x:auto">
         <table class="sm-table">
-          <thead><tr><th>Vigência</th><th>Base Legal</th><th style="text-align:right">Valor (R$)</th></tr></thead>
-          <tbody>
-            <tr><td>Jan/2025 — atual</td><td>Dec. 12.302/2024</td><td>1.518,00</td></tr>
-            <tr><td>Jan/2024 — Dez/2024</td><td>Dec. 11.864/2023</td><td>1.412,00</td></tr>
-            <tr><td>Mai/2023 — Dez/2023</td><td>Dec. 11.563/2023</td><td>1.320,00</td></tr>
-            <tr><td>Jan/2023 — Abr/2023</td><td>Dec. 11.322/2022</td><td>1.302,00</td></tr>
-            <tr><td>Jan/2022 — Dez/2022</td><td>Dec. 10.888/2022</td><td>1.212,00</td></tr>
-            <tr><td>Jan/2021 — Dez/2021</td><td>Dec. 10.659/2021</td><td>1.100,00</td></tr>
-            <tr><td>Fev/2020 — Dez/2020</td><td>Dec. 10.308/2020</td><td>1.045,00</td></tr>
-            <tr><td>Jan/2019 — Jan/2020</td><td>Dec. 9.661/2019</td><td>998,00</td></tr>
-            <tr><td>Jan/2018 — Dez/2018</td><td>Dec. 9.255/2017</td><td>954,00</td></tr>
-            <tr><td>Jan/2017 — Dez/2017</td><td>Dec. 8.948/2017</td><td>937,00</td></tr>
-            <tr><td>Jan/2016 — Dez/2016</td><td>Dec. 8.618/2016</td><td>880,00</td></tr>
-            <tr><td>Jan/2015 — Dez/2015</td><td>Dec. 8.381/2014</td><td>788,00</td></tr>
-            <tr><td>Jan/2014 — Dez/2014</td><td>Dec. 8.166/2013</td><td>724,00</td></tr>
-            <tr><td>Jan/2013 — Dez/2013</td><td>Dec. 7.872/2012</td><td>678,00</td></tr>
-            <tr><td>Jan/2012 — Dez/2012</td><td>Dec. 7.655/2011</td><td>622,00</td></tr>
-            <tr><td>Mar/2011 — Dez/2011</td><td>Dec. 7.445/2011</td><td>545,00</td></tr>
-            <tr><td>Jan/2010 — Fev/2011</td><td>Dec. 7.154/2010</td><td>510,00</td></tr>
-          </tbody>
+          <thead><tr><th>Vigência</th><th style="text-align:right">Valor (R$)</th></tr></thead>
+          <tbody id="sm_tbody"></tbody>
         </table>
       </div>
-      <div style="font-size:11px;color:var(--gray-400);margin-top:8px">Fonte: Ministério do Trabalho e Previdência Social. Atualizado até jan/2025.</div>
+      <div style="font-size:11px;color:var(--gray-400);margin-top:8px"><span id="sm_fonte"></span></div>
     </div>
   </div>
 
@@ -752,15 +724,15 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
         <div class="base-item"><h4>Isenção de IRPF por Moléstia Grave — Lei nº 7.713/1988</h4><p>O art. 6º, XIV, dispõe sobre a isenção do Imposto de Renda sobre proventos de aposentadoria motivada por moléstia grave (neoplasia maligna, cardiopatia grave, cegueira, entre outras). Base essencial para cálculos de repetição de indébito tributário de IRPF.</p><a class="base-link" href="https://www.planalto.gov.br/ccivil_03/leis/l7713.htm" target="_blank" rel="noopener">Ver Lei 7.713/88 no Planalto ↗</a></div>
         <div class="base-item"><h4>Aplicação da Taxa SELIC — Lei nº 9.250/1995</h4><p>O art. 39, §4º estabelece a incidência da taxa SELIC acumulada mensalmente na restituição de tributos federais, calculada a partir do mês subsequente ao pagamento indevido até o mês anterior ao da restituição, acrescida de 1% no mês da restituição.</p><a class="base-link" href="https://www.planalto.gov.br/ccivil_03/leis/l9250.htm" target="_blank" rel="noopener">Ver Lei 9.250/95 no Planalto ↗</a></div>
         <div class="base-item"><h4>Inacumulatividade da SELIC — Tema 145 STJ</h4><p>Firmado no REsp 1.111.175/SP (recursos repetitivos), o STJ consolidou que a SELIC incide na atualização do indébito tributário a partir de 01/01/1996, sendo vedada sua cumulação com qualquer outro índice de correção ou juros.</p><a class="base-link" href="https://portal.stj.jus.br/sites/portalp/Paginas/Comunicacao/Noticias/2009/Tema-145.aspx" target="_blank" rel="noopener">Ver Tema 145 no STJ ↗</a></div>
-        <div class="base-item"><h4>Teto RPV — Art. 87 do ADCT</h4><p>Incluído pela EC 37/2002, fixa os limites para obrigações de pequeno valor contra a Fazenda Pública — 60 salários mínimos para a União Federal (geral) e 40 para idosos e PCD. Baliza indispensável no encerramento de cálculos de execução.</p><a class="base-link" href="https://www.planalto.gov.br/ccivil_03/constituicao/adct.htm" target="_blank" rel="noopener">Ver ADCT no Planalto ↗</a></div>
-        <div class="base-item"><h4>Unificação SELIC — EC 113/2021 e Tema 1199 STF</h4><p>A EC 113/2021 estabeleceu a SELIC como único índice aplicável às condenações da Fazenda Pública. O Tema 1199 do STF consolidou esse critério nas relações jurídico-tributárias.</p><a class="base-link" href="https://www.planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc113.htm" target="_blank" rel="noopener">Ver EC 113/2021 no Planalto ↗</a></div>
+        <div class="base-item"><h4>Teto RPV — Lei 10.259/2001 e art. 87 do ADCT</h4><p>Contra a União, o limite é de 60 salários mínimos para todos os beneficiários (art. 17, §1º, da Lei 10.259/2001). O art. 87 do ADCT trata dos demais entes: 40 salários mínimos para Estados e Distrito Federal e 30 para Municípios, enquanto não houver lei local.</p><a class="base-link" href="https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10259.htm" target="_blank" rel="noopener">Ver Lei 10.259/2001 no Planalto ↗</a></div>
+        <div class="base-item"><h4>Atualização contra a Fazenda — EC 113/2021 e EC 136/2025</h4><p>A EC 113/2021 adotou a SELIC para as condenações da Fazenda Pública. A EC 136/2025 alterou a regra: nos requisitórios federais, da expedição ao pagamento, aplica-se IPCA mais juros simples de 2% ao ano, limitados à SELIC. Nos processos tributários, seguem os critérios com que a Fazenda corrige seu próprio crédito (SELIC). O índice do período anterior à expedição está em discussão no STF, com repercussão geral reconhecida.</p><a class="base-link" href="https://planalto.gov.br/ccivil_03/constituicao/Emendas/Emc/emc136.htm" target="_blank" rel="noopener">Ver EC 136/2025 no Planalto ↗</a></div>
       </div>
 
       <div class="rec-section">
         <h3>📖 Glossário Técnico</h3>
         <div class="glossario-grid">
           <div class="gloss-item"><div class="gloss-term">DAA</div><div class="gloss-def">Declaração de Ajuste Anual — declaração de IRPF entregue pelo contribuinte à Receita Federal todo ano.</div></div>
-          <div class="gloss-item"><div class="gloss-term">DIRF</div><div class="gloss-def">Declaração do Imposto de Renda Retido na Fonte — prestada pela fonte pagadora informando os valores retidos mês a mês.</div></div>
+          <div class="gloss-item"><div class="gloss-term">DIRF</div><div class="gloss-def">Declaração do Imposto de Renda Retido na Fonte — prestada pela fonte pagadora com os valores retidos mês a mês. Extinta para fatos a partir de 2025 (substituída por eSocial e EFD-Reinf); segue útil até o ano-calendário 2024.</div></div>
           <div class="gloss-item"><div class="gloss-term">IRRF</div><div class="gloss-def">Imposto de Renda Retido na Fonte — valor descontado diretamente pelo empregador ou órgão pagador antes do crédito ao beneficiário.</div></div>
           <div class="gloss-item"><div class="gloss-term">RPV</div><div class="gloss-def">Requisição de Pequeno Valor — modalidade de pagamento de débitos da Fazenda Pública abaixo do teto constitucional, com prazo de 60 dias.</div></div>
           <div class="gloss-item"><div class="gloss-term">Precatório</div><div class="gloss-def">Ordem judicial de pagamento expedida contra a Fazenda Pública para débitos acima do teto do RPV — incluído no orçamento do ano seguinte.</div></div>
@@ -769,7 +741,7 @@ header .subtitulo{font-size:13px;opacity:.75;max-width:660px;margin:0 auto 14px;
           <div class="gloss-item"><div class="gloss-term">Retificadora DAA</div><div class="gloss-def">Simulação da declaração de IRPF com aplicação da isenção pleiteada — metodologia exigida pelas contadorias para teses de isenção retroativa.</div></div>
           <div class="gloss-item"><div class="gloss-term">Moléstia Grave</div><div class="gloss-def">Doença prevista no art. 6º, XIV, da Lei 7.713/88 que isenta os proventos de aposentadoria do IRPF (cardiopatia grave, neoplasia maligna, entre outras).</div></div>
           <div class="gloss-item"><div class="gloss-term">HRA</div><div class="gloss-def">Hora Repouso Alimentação — verba de natureza indenizatória paga a trabalhadores embarcados (Petrobras, Transpetro) não sujeita à incidência de IRPF.</div></div>
-          <div class="gloss-item"><div class="gloss-term">AGU / PFN</div><div class="gloss-def">Advocacia-Geral da União / Procuradoria da Fazenda Nacional — representam a União Federal nas ações judiciais e costumam impugnar cálculos com metodologia incorreta.</div></div>
+          <div class="gloss-item"><div class="gloss-term">PGFN / AGU</div><div class="gloss-def">A Procuradoria-Geral da Fazenda Nacional representa a União em matéria tributária (ex.: restituição de IRPF). Nas demais matérias, atua a Advocacia-Geral da União por seus outros órgãos.</div></div>
           <div class="gloss-item"><div class="gloss-term">SELIC Simples</div><div class="gloss-def">Soma linear dos percentuais mensais da SELIC — critério do ProjefWeb e da Lei 9.250/95 para indébito tributário. Diferente da SELIC capitalizada (produto composto).</div></div>
         </div>
       </div>
@@ -797,7 +769,7 @@ Autos nº [NÚMERO DO PROCESSO]
 Exequente: [NOME DO EXEQUENTE]
 Executada: [NOME DO EXECUTADO — ex: União Federal]
 
-[NOME DO ADVOGADO], advogado(a) inscrito(a) na OAB/[UF] sob o nº [NÚMERO OAB], representando o(a) Exequente acima qualificado(a), vem, respeitosamente, à presença de Vossa Excelência, para, nos termos do art. 524 do Código de Processo Civil, apresentar PLANILHA DE ATUALIZAÇÃO DOS CÁLCULOS DE LIQUIDAÇÃO DE SENTENÇA, e, ao fazê-lo, expõe e requer:
+[NOME DO ADVOGADO], advogado(a) inscrito(a) na OAB/[UF] sob o nº [NÚMERO OAB], representando o(a) Exequente acima qualificado(a), vem, respeitosamente, à presença de Vossa Excelência, para, nos termos do art. 534 do Código de Processo Civil, apresentar PLANILHA DE ATUALIZAÇÃO DOS CÁLCULOS DE LIQUIDAÇÃO DE SENTENÇA, e, ao fazê-lo, expõe e requer:
 
 1. O presente processo encontra-se na fase de cumprimento de sentença, nos termos da decisão transitada em julgado em [DATA DO TRÂNSITO EM JULGADO].
 
@@ -814,7 +786,7 @@ Pede deferimento.
 
 [NOME DO ADVOGADO]
 OAB/[UF] nº [NÚMERO OAB]</div>
-          <div class="modelo-nota">Adapte o índice de correção conforme determinado pela sentença. Para teses de isenção (moléstia grave, CP acima do teto), a planilha deve ser elaborada pelo método das Retificadoras DAA.</div>
+          <div class="modelo-nota">O art. 534 do CPC vale para execução contra a Fazenda Pública; contra particular, use o art. 524. Adapte o índice de correção conforme determinado pela sentença. Para teses de isenção (moléstia grave, CP acima do teto), a planilha deve ser elaborada pelo método das Retificadoras DAA.</div>
           <button class="btn-acao" onclick="copiarModelo(this)" style="font-size:12px;padding:6px 13px">📋 Copiar modelo</button>
         </div>
       </div>
@@ -837,7 +809,7 @@ Executada: [NOME DO EXECUTADO]
 
 2. O valor total atualizado apurado na presente fase de cumprimento de sentença é de R$ [VALOR TOTAL], sobre o qual incidem honorários contratuais no montante de R$ [VALOR DOS HONORÁRIOS] ([VALOR POR EXTENSO]).
 
-3. Nos termos do art. 22, §4°, da Lei 8.906/94 (Estatuto da OAB) e da Súmula 306 do STJ, os honorários contratuais constituem crédito autônomo do advogado, devendo ser destacados antes da expedição do alvará/RPV/Precatório em favor do cliente.
+3. Nos termos do art. 22, §4°, da Lei 8.906/94 (Estatuto da OAB), juntado o contrato antes da expedição do mandado de levantamento ou do precatório, os honorários contratuais devem ser pagos diretamente ao advogado, por dedução da quantia a ser recebida pelo constituinte.
 
 Diante do exposto, requer Vossa Excelência se digne a determinar:
 a) O destaque de R$ [VALOR DOS HONORÁRIOS] ([VALOR POR EXTENSO]) a título de honorários advocatícios contratuais, em favor do(a) Dr(a). [NOME DO ADVOGADO], OAB/[UF] nº [NÚMERO OAB], [DADOS BANCÁRIOS];
@@ -850,7 +822,7 @@ Pede deferimento.
 
 [NOME DO ADVOGADO]
 OAB/[UF] nº [NÚMERO OAB]</div>
-          <div class="modelo-nota">Verifique se o juízo exige contrato de honorários em anexo. Alguns tribunais solicitam a juntada do instrumento contratual para deferir o destaque.</div>
+          <div class="modelo-nota">Junte o contrato de honorários: o art. 22, §4°, da Lei 8.906/94 condiciona o destaque à sua juntada antes da expedição.</div>
           <button class="btn-acao" onclick="copiarModelo(this)" style="font-size:12px;padding:6px 13px">📋 Copiar modelo</button>
         </div>
       </div>
@@ -890,7 +862,7 @@ OAB/[UF] nº [NÚMERO OAB]</div>
 
       <div class="modelo-item">
         <div class="modelo-header" onclick="toggleModelo(this)">
-          <span class="modelo-titulo">⚠️ Impugnação a Cálculos da Parte Contrária</span>
+          <span class="modelo-titulo">⚠️ Manifestação sobre os Cálculos da Parte Contrária</span>
           <span class="modelo-chev">▼</span>
         </div>
         <div class="modelo-body">
@@ -900,7 +872,7 @@ Autos nº [NÚMERO DO PROCESSO]
 Exequente: [NOME DO EXEQUENTE]
 Executada: [NOME DO EXECUTADO]
 
-[NOME DO ADVOGADO], advogado(a) inscrito(a) na OAB/[UF] sob o nº [NÚMERO OAB], representando o(a) Exequente nos autos em epígrafe, vem, nos termos do art. 525, §1°, do Código de Processo Civil, apresentar IMPUGNAÇÃO AOS CÁLCULOS apresentados pela parte Executada, pelos motivos a seguir expostos:
+[NOME DO ADVOGADO], advogado(a) inscrito(a) na OAB/[UF] sob o nº [NÚMERO OAB], representando o(a) Exequente nos autos em epígrafe, vem, em atenção à impugnação e aos cálculos juntados pela parte Executada (art. 535 do Código de Processo Civil), apresentar MANIFESTAÇÃO SOBRE OS CÁLCULOS, pelos motivos a seguir expostos:
 
 I — DOS ERROS METODOLÓGICOS IDENTIFICADOS
 
@@ -915,8 +887,8 @@ A aplicação correta da metodologia resulta em valor de R$ [VALOR CORRETO], enq
 III — DO PEDIDO
 
 Diante do exposto, requer Vossa Excelência:
-a) O acolhimento da presente impugnação;
-b) A designação de perito contábil para apuração do valor correto, ou, alternativamente, a adoção dos cálculos apresentados pelo(a) Exequente como corretos;
+a) O acolhimento da presente manifestação, com a rejeição dos cálculos da Executada;
+b) A remessa dos autos à contadoria judicial para apuração do valor correto, ou, alternativamente, a adoção dos cálculos apresentados pelo(a) Exequente como corretos;
 c) O prosseguimento do feito com base no valor de R$ [VALOR CORRETO].
 
 Termos em que,
@@ -947,7 +919,7 @@ Executada: [NOME DO EXECUTADO]
 
 1. A sentença condenatória transitou em julgado em [DATA], sendo o valor total atualizado de R$ [VALOR TOTAL] ([VALOR POR EXTENSO]).
 
-2. [SE RPV:] O valor apurado é inferior ao teto de [60 / 40] salários mínimos federais (R$ [TETO RPV]), enquadrando-se como Requisição de Pequeno Valor nos termos do art. 87 do ADCT.
+2. [SE RPV:] O valor apurado é igual ou inferior a 60 salários mínimos (R$ [TETO RPV]), enquadrando-se como Requisição de Pequeno Valor nos termos do art. 17, §1º, da Lei 10.259/2001.
 
 3. [SE PRECATÓRIO:] O valor apurado supera o teto do RPV, devendo ser objeto de Precatório nos termos do art. 100 da Constituição Federal.
 
@@ -987,17 +959,17 @@ OAB/[UF] nº [NÚMERO OAB]</div>
     <div class="tool-card-body">
       <p style="font-size:13px;color:var(--gray-600);margin-bottom:18px">Respostas técnicas para as dúvidas mais comuns sobre cálculos de liquidação de sentença judicial.</p>
 
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Qual a diferença entre SELIC simples linear e SELIC capitalizada?<span class="faq-chev">▼</span></div><div class="faq-a">A <strong>SELIC simples linear (padrão ProjefWeb)</strong> soma diretamente os percentuais mensais (0,83% + 0,91% + ... = total%) e aplica esse total uma única vez sobre o valor principal. É o critério do <strong>art. 39, §4°, da Lei 9.250/95</strong> e do ProjefWeb para restituição de tributos federais.<br><br>A <strong>SELIC capitalizada</strong> multiplica os fatores mensais — (1+i₁)×(1+i₂)×... — gerando resultado sistematicamente maior. A AGU e a PFN impugnam cálculos que adotam esse critério em ações de repetição de indébito tributário. Para indébito tributário, <strong>o critério correto é sempre a SELIC simples linear</strong>.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Qual a diferença entre SELIC simples linear e SELIC capitalizada?<span class="faq-chev">▼</span></div><div class="faq-a">A <strong>SELIC simples linear (padrão ProjefWeb)</strong> soma diretamente os percentuais mensais (0,83% + 0,91% + ... = total%) e aplica esse total uma única vez sobre o valor principal. É o critério do <strong>art. 39, §4°, da Lei 9.250/95</strong> e do ProjefWeb para restituição de tributos federais.<br><br>A <strong>SELIC capitalizada</strong> multiplica os fatores mensais — (1+i₁)×(1+i₂)×... — gerando resultado sistematicamente maior. A PGFN impugna cálculos que adotam esse critério em ações de repetição de indébito tributário. Para indébito tributário, <strong>o critério correto é sempre a SELIC simples linear</strong>.</div></div>
 
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Quando a sentença fala apenas em "juros legais", qual índice adotar?<span class="faq-chev">▼</span></div><div class="faq-a">Após a <strong>EC 113/2021</strong> e o <strong>Tema 1199 do STF</strong>, nas condenações que envolvem a Fazenda Pública a Taxa SELIC substitui de forma unificada tanto a correção monetária quanto os juros de mora, a partir de 30/06/2009 nas relações tributárias.<br><br>Para ações de repetição de indébito contra a União Federal (IRPF, contribuições previdenciárias), a SELIC simples linear é o critério correto e consolidado. Verifique sempre o dispositivo da sentença e a jurisprudência do tribunal antes de adotar qualquer índice.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Quando a sentença fala apenas em "juros legais", qual índice adotar?<span class="faq-chev">▼</span></div><div class="faq-a">Depende da matéria e do período. Na <strong>repetição de indébito contra a União</strong> (IRPF, contribuições), aplica-se a <strong>SELIC simples linear</strong>, sem cumular com outro índice.<br><br>Nas <strong>demais condenações da Fazenda</strong>, a EC 136/2025 trouxe IPCA mais 2% ao ano, limitados à SELIC, a partir da expedição do requisitório; o período anterior está em discussão no STF.<br><br>Nas <strong>dívidas civis</strong>, desde 30/08/2024 (Lei 14.905/2024) a taxa legal é a SELIC menos o IPCA, com correção pelo IPCA, se nada diverso foi pactuado. Confira sempre o dispositivo da sentença.</div></div>
 
       <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">O que é o método das Retificadoras DAA e quando é necessário?<span class="faq-chev">▼</span></div><div class="faq-a">Em ações de repetição de indébito de IRPF (isenção por <strong>Moléstia Grave</strong>), não basta aplicar os índices sobre o imposto retido na fonte. É obrigatório <strong>simular retificações na Declaração de Ajuste Anual (DAA)</strong> exercício a exercício, confrontando o cenário original com o novo cenário com isenção aplicada.<br><br>Esse método é exigido pelas contadorias judiciais porque considera deduções legais, desconto simplificado, rendimentos de outras fontes e o imposto efetivamente retido. Calculadoras simples de atualização monetária não executam esse cálculo — elas apenas corrigem valores pela SELIC sem apurar o que foi de fato pago a mais.</div></div>
 
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Por que meu cálculo de liquidação foi impugnado pela AGU?<span class="faq-chev">▼</span></div><div class="faq-a">As impugnações da AGU geralmente decorrem de um ou mais destes erros:<br><br><strong>1. SELIC capitalizada:</strong> aplicar produto composto quando a Lei 9.250/95 determina a soma simples.<br><br><strong>2. Termo inicial incorreto:</strong> a SELIC deve incidir a partir do mês seguinte ao do pagamento indevido — não da citação ou da data do diagnóstico.<br><br><strong>3. Metodologia incorreta:</strong> calcular apenas sobre o imposto retido na fonte sem simular as retificadoras DAA em teses de isenção.<br><br><strong>4. Não separação por réu:</strong> incluir no mesmo cálculo valores da União (imposto nas DAAs) e do ente estatal pagador (retenções mensais) — devem ser calculados separadamente.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Por que meu cálculo de liquidação foi impugnado pela Fazenda?<span class="faq-chev">▼</span></div><div class="faq-a">Em matéria tributária, as impugnações da PGFN geralmente decorrem de um ou mais destes erros:<br><br><strong>1. SELIC capitalizada:</strong> aplicar produto composto quando a Lei 9.250/95 determina a soma simples.<br><br><strong>2. Termo inicial incorreto:</strong> a SELIC deve incidir a partir do mês seguinte ao do pagamento indevido — não da citação ou da data do diagnóstico.<br><br><strong>3. Metodologia incorreta:</strong> calcular apenas sobre o imposto retido na fonte sem simular as retificadoras DAA em teses de isenção.<br><br><strong>4. Não separação por réu:</strong> incluir no mesmo cálculo valores da União (imposto nas DAAs) e do ente estatal pagador (retenções mensais) — devem ser calculados separadamente.</div></div>
 
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Qual a diferença entre calcular "desde as DAAs" e "desde a retenção indevida" (mês a mês)?<span class="faq-chev">▼</span></div><div class="faq-a"><strong>"Desde as DAAs":</strong> a SELIC incide a partir do mês de entrega de cada Declaração de Ajuste Anual (maio do exercício a partir de 2021, abril até 2019, junho em 2020 por prorrogação pandêmica). O valor base é o saldo a restituir apurado em cada declaração retificada.<br><br><strong>"Desde a retenção indevida" (mês a mês — Tema 145 STJ):</strong> cada retenção mensal do IRRF é atualizada individualmente pela SELIC a partir do próprio mês em que foi retida, conforme as DIRFs. Resultado ligeiramente maior, pois a correção começa desde cada retenção.<br><br>A separação por réu também se aplica: o cálculo "desde as DAAs" é de responsabilidade da <strong>União Federal</strong>; o "mês a mês" é do <strong>ente estatal pagador</strong>. Misturar os dois é um dos erros mais facilmente impugnados.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Qual a diferença entre calcular "desde as DAAs" e "desde a retenção indevida" (mês a mês)?<span class="faq-chev">▼</span></div><div class="faq-a"><strong>"Desde as DAAs":</strong> a SELIC incide a partir do mês de entrega de cada Declaração de Ajuste Anual (maio do exercício a partir de 2021, abril até 2019, junho em 2020 por prorrogação pandêmica). O valor base é o saldo a restituir apurado em cada declaração retificada.<br><br><strong>"Desde a retenção indevida" (mês a mês — Tema 145 STJ):</strong> cada retenção mensal do IRRF é atualizada individualmente pela SELIC a partir do mês seguinte ao da retenção, conforme as DIRFs. Resultado ligeiramente maior, pois a correção começa desde cada retenção.<br><br>A separação por réu também se aplica: o cálculo "desde as DAAs" é de responsabilidade da <strong>União Federal</strong>; o "mês a mês" é do <strong>ente estatal pagador</strong>. Misturar os dois é um dos erros mais facilmente impugnados.</div></div>
 
-      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Por que meu cálculo atualizado pela TR resultou em valor quase idêntico ao original?<span class="faq-chev">▼</span></div><div class="faq-a">A TR possui travas legais que impedem que seu índice seja negativo. Devido a cortes na taxa Selic no passado, ela permaneceu <strong>integralmente zerada de setembro/2017 a novembro/2021</strong> — mais de 4 anos sem qualquer correção.<br><br>Embora tenha voltado a registrar pequenas variações mensais (~0,17% a.m. em 2026), a correção acumulada para períodos que incluam a fase zerada é muito baixa comparada a índices de inflação como IPCA-E ou INPC. O resultado idêntico ou próximo ao principal está <strong>matematicamente correto</strong> segundo as tabelas oficiais do Banco Central (Série SGS 226).<br><br>Essa é justamente a razão das ações de <strong>Revisão do FGTS</strong> — questionar a utilização da TR como índice de correção do fundo, que resultou em perda real para o trabalhador no período em que esteve zerada.</div></div>
+      <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)">Por que meu cálculo atualizado pela TR resultou em valor quase idêntico ao original?<span class="faq-chev">▼</span></div><div class="faq-a">A TR possui travas legais que impedem que seu índice seja negativo. Devido a cortes na taxa Selic no passado, ela permaneceu <strong>integralmente zerada de setembro/2017 a novembro/2021</strong> — mais de 4 anos sem qualquer correção.<br><br>Embora tenha voltado a registrar pequenas variações mensais (~0,17% a.m. em 2026), a correção acumulada para períodos que incluam a fase zerada é muito baixa comparada a índices de inflação como IPCA-E ou INPC. O resultado idêntico ou próximo ao principal está <strong>matematicamente correto</strong> segundo as tabelas oficiais do Banco Central (Série SGS 226).<br><br>Esse foi o fundamento das ações de <strong>revisão do FGTS</strong>. Na ADI 5090, o STF garantiu o IPCA como piso da remuneração das contas a partir de 17/06/2024, mas <strong>afastou a recomposição de perdas passadas</strong>.</div></div>
 
       <div class="disclaimer"><strong>Aviso:</strong> as respostas acima têm caráter informativo e educacional. Não substituem a análise jurídica do caso concreto. Consulte sempre o profissional responsável pelo processo.</div>
     </div>
@@ -1012,8 +984,8 @@ OAB/[UF] nº [NÚMERO OAB]</div>
     <div class="tool-card-header"><h2>🏆 Por Que Nos Escolher</h2></div>
     <div class="tool-card-body">
       <div class="serv-diferenciais">
-        <div class="dif-item"><div class="dif-icon">⚖️</div><div class="dif-titulo">Metodologia idêntica ao ProjefWeb</div><div class="dif-desc">SELIC simples linear conforme Lei 9.250/95, art. 39, §4°. Resultado aceito pelas contadorias judiciais.</div></div>
-        <div class="dif-item"><div class="dif-icon">📋</div><div class="dif-titulo">Separação correta por réu</div><div class="dif-desc">União Federal (DAAs) e ente estatal pagador (retenções mensais) calculados separadamente — sem risco de impugnação por metodologia incorreta.</div></div>
+        <div class="dif-item"><div class="dif-icon">⚖️</div><div class="dif-titulo">SELIC pelo critério do ProjefWeb</div><div class="dif-desc">SELIC simples linear conforme Lei 9.250/95, art. 39, §4°.</div></div>
+        <div class="dif-item"><div class="dif-icon">📋</div><div class="dif-titulo">Separação correta por réu</div><div class="dif-desc">União Federal (DAAs) e ente estatal pagador (retenções mensais) calculados separadamente.</div></div>
         <div class="dif-item"><div class="dif-icon">🔍</div><div class="dif-titulo">Memória de cálculo auditável</div><div class="dif-desc">Cada valor é demonstrado exercício a exercício, com base legal e memória de cálculo detalhada — pronta para contestar qualquer impugnação.</div></div>
         <div class="dif-item"><div class="dif-icon">📬</div><div class="dif-titulo">Triagem técnica por e-mail</div><div class="dif-desc">Análise de viabilidade baseada exclusivamente em dados numéricos declaratórios — sem upload de documentos sensíveis. Conformidade com a LGPD.</div></div>
       </div>
@@ -1024,7 +996,7 @@ OAB/[UF] nº [NÚMERO OAB]</div>
   <div class="tool-card">
     <div class="tool-card-header"><h2>⚠️ Erros que Fazem o Advogado Perder Dinheiro nas Execuções</h2></div>
     <div class="tool-card-body">
-      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px">Os sistemas automáticos dão o número — mas não garantem que a metodologia vai sobreviver a uma impugnação da AGU. Veja os erros mais comuns:</p>
+      <p style="font-size:13px;color:var(--gray-600);margin-bottom:14px">Os sistemas automáticos dão o número — mas não garantem que a metodologia vai sobreviver a uma impugnação da Fazenda. Veja os erros mais comuns:</p>
       <div style="overflow-x:auto">
         <table class="gargalos-table">
           <thead><tr><th>Tese Judicial</th><th>❌ O erro comum</th><th>✅ Como resolvemos</th></tr></thead>
@@ -1032,7 +1004,6 @@ OAB/[UF] nº [NÚMERO OAB]</div>
             <tr><td>Moléstia Grave (IRPF)</td><td>Aplica SELIC sobre a retenção bruta sem simular a Retificadora DAA exercício a exercício</td><td>Simulamos a Retificadora DAA ano a ano, apurando o imposto efetivamente pago a maior com separação correta por réu</td></tr>
             <tr><td>Auxílio-Movimentação / HRA</td><td>Não considera a natureza indenizatória da verba — aplica IRPF indevidamente</td><td>Calculamos com base na legislação específica e na jurisprudência do TRF4, demonstrando a não incidência</td></tr>
             <tr><td>CP Acima do Teto do INSS</td><td>Atualiza por SELIC capitalizada ou índice incorreto — cálculo impugnável de imediato</td><td>Aplicamos a SELIC simples linear conforme Lei 9.250/95 e padrão ProjefWeb, com memória de cálculo detalhada</td></tr>
-            <tr><td>Revisão do FGTS (TR)</td><td>Não demonstra o impacto da TR zerada período a período — cálculo genérico sem embasamento</td><td>Elaboramos planilha com evolução mês a mês pela TR oficial e comparativo pelo INPC/IPCA, demonstrando a perda real</td></tr>
             <tr><td>Separação por réu</td><td>Inclui no mesmo cálculo valores da União (DAAs) e do ente estatal (retenções mensais)</td><td>Dois cálculos separados com metodologias distintas — União pelo método das retificadoras, ente estatal pelo método mês a mês</td></tr>
           </tbody>
         </table>
@@ -1042,15 +1013,14 @@ OAB/[UF] nº [NÚMERO OAB]</div>
 
   <!-- BANNER SERVIÇOS -->
   <div class="serv-banner">
-    <div class="serv-alerta"><div style="font-size:20px">⚠️</div><p><strong>Risco de impugnação pela AGU / Fazenda Pública:</strong> cálculos com SELIC capitalizada, metodologia incorreta ou sem separação por réu são rejeitados pelas contadorias judiciais. Elaboramos memórias de cálculo técnicas, auditáveis e compatíveis com o padrão ProjefWeb.</p></div>
+    <div class="serv-alerta"><div style="font-size:20px">⚠️</div><p><strong>Risco de impugnação pela Fazenda Pública:</strong> cálculos com SELIC capitalizada, metodologia incorreta ou sem separação por réu são rejeitados pelas contadorias judiciais. Elaboramos memórias de cálculo técnicas, auditáveis e compatíveis com o padrão ProjefWeb.</p></div>
     <h3 style="font-family:var(--serif);font-size:16px;color:var(--navy);margin-bottom:10px">Serviços especializados de cálculo de liquidação de sentença</h3>
     <div class="serv-grid">
       <div class="serv-item">🩺 <span>Isenção de IRPF por <strong>Moléstia Grave</strong> — Retificadoras DAA e método mês a mês (DIRF)</span></div>
       <div class="serv-item">📊 <span><strong>Contribuição Previdenciária</strong> acima do teto — apuração e restituição</span></div>
       <div class="serv-item">🚢 <span><strong>Auxílio-Movimentação / HRA</strong> — Petrobras, Transpetro, embarcados offshore</span></div>
       <div class="serv-item">📋 <span>Simulação por <strong>Retificadoras DAA / DIRF</strong> mês a mês com separação por réu</span></div>
-      <div class="serv-item">🔍 <span><strong>Auditoria de planilhas</strong> — análise de impugnações da AGU/INSS e elaboração de manifestação técnica</span></div>
-      <div class="serv-item">📈 <span><strong>Revisão do FGTS</strong> pela TR — planilha completa pelo INPC pronta para ajuizamento</span></div>
+      <div class="serv-item">🔍 <span><strong>Auditoria de planilhas</strong> — análise de impugnações da PGFN, AGU ou INSS e elaboração de manifestação técnica</span></div>
     </div>
     <div class="serv-footer">
       <div class="lgpd-note">🔒 <span>Triagem por dados declaratórios. Conformidade com a LGPD.</span></div>
@@ -1093,8 +1063,8 @@ OAB/[UF] nº [NÚMERO OAB]</div>
 
 <footer style="background:var(--navy-dk);color:rgba(255,255,255,.6);text-align:center;padding:24px 20px;font-size:13px;line-height:1.8;margin-top:36px">
   <p><strong style="color:rgba(255,255,255,.85)">Calc Judicial</strong> — Ferramentas Gratuitas para Advogados</p>
-  <p>Especialista em Cálculos de Liquidação de Sentença · Moléstia Grave · CP Acima do Teto · Auxílio-Movimentação · Revisão do FGTS</p>
-  <p style="margin-top:6px;font-size:11px;opacity:.55">Dados: Banco Central do Brasil (SGS) · Os resultados têm caráter informativo · &copy; 2026</p>
+  <p>Especialista em Cálculos de Liquidação de Sentença · Moléstia Grave · CP Acima do Teto · Auxílio-Movimentação</p>
+  <p style="margin-top:6px;font-size:11px;opacity:.55">Versão 6.1 (15/12/2026) · Dados: Banco Central do Brasil (SGS) · Regras jurídicas revisadas em 12/2026 · Os resultados têm caráter informativo · &copy; 2026</p>
 </footer>
 
 <script>
@@ -1102,13 +1072,17 @@ OAB/[UF] nº [NÚMERO OAB]</div>
 //  CONFIGURAÇÕES — ALTERE AQUI
 // ============================================================
 const EMAIL = 'calcjudicial01@gmail.com';
-const SALARIO_MINIMO = 1518.00; // Atualize anualmente
-const UFIR_VALOR = 1.0641; // Valor fixo desde extinção em Out/2000
+// Salário mínimo: vem do Banco Central (SGS 1619). Esta lista é a reserva, usada se a API falhar.
+// Formato: [mês em que o valor começou, valor]
+const SM_HIST = [['1994-07',64.79],['1994-09',70],['1995-05',100],['1996-05',112],['1997-05',120],['1998-05',130],['1999-05',136],['2000-04',151],['2001-04',180],['2002-04',200],['2003-04',240],['2004-05',260],['2005-05',300],['2006-04',350],['2007-04',380],['2008-03',415],['2009-02',465],['2010-01',510],['2011-01',540],['2011-03',545],['2012-01',622],['2013-01',678],['2014-01',724],['2015-01',788],['2016-01',880],['2017-01',937],['2018-01',954],['2019-01',998],['2020-01',1039],['2020-02',1045],['2021-01',1100],['2022-01',1212],['2023-01',1302],['2023-05',1320],['2024-01',1412],['2025-01',1518],['2026-01',1621]];
+const SM_RESERVA_ATE = '2026-12'; // último mês conferido na reserva
+// UFIR em R$ (fixa, extinta em out/2000)
+const UFIR = [['2000 (jan a out)',1.0641],['1999',0.9770],['1998',0.9611],['1997',0.9108],['1996 — 2º semestre',0.8847],['1996 — 1º semestre',0.8287],['1995 — out a dez',0.7952],['1995 — jul a set',0.7564],['1995 — abr a jun',0.7061],['1995 — jan a mar',0.6767]];
 
 // ============================================================
 //  SÉRIES BACEN E CONFIGURAÇÃO DOS ÍNDICES
 // ============================================================
-const SERIES = {selic:4390,ipca:433,ipcae:10764,igpm:189,inpc:188,ipca15:7478,tr:7811};
+const SERIES = {selic:4390,ipca:433,ipcae:10764,igpm:28655,inpc:188,ipca15:7478,tr:7811};
 const NOMES = {selic:'SELIC Simples Linear',ipca:'IPCA',ipcae:'IPCA-E',igpm:'IGP-M',inpc:'INPC',ipca15:'IPCA-15',tr:'TR'};
 const COMPOSTO = {selic:false,ipca:true,ipcae:true,igpm:true,inpc:true,ipca15:true,tr:true};
 const DOTS = {selic:'dot-selic',ipca:'dot-ipca',ipcae:'dot-ipcae',igpm:'dot-igpm',inpc:'dot-inpc',ipca15:'dot-ipca15',tr:'dot-tr'};
@@ -1123,49 +1097,114 @@ Object.keys(SERIES).forEach(k=>{TAXAS[k]={};CARREGADO[k]=false;});
 // ============================================================
 //  BUSCA BACEN
 // ============================================================
-async function buscarSerie(indice){
-  const serie=SERIES[indice];
-  const dot=document.getElementById(DOTS[indice]);
-  const txt=document.getElementById(TXTS[indice]);
-  try{
-    const anoIni=2010, anoFim=new Date().getFullYear()+1;
-    let cursor=anoIni;
-    while(cursor<=anoFim){
-      const fim=Math.min(cursor+9,anoFim);
-      const url=`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${serie}/dados?formato=json&dataInicial=01/01/${cursor}&dataFinal=31/12/${fim}`;
-      const resp=await fetch(url);
+const COPIA = {}; // data da cópia local em uso, quando a API falha
+const FALHOU = {};
+const ymHoje=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;};
+const ymLabel=k=>{const[a,m]=k.split('-');return `${MESES_N[parseInt(m)-1]}/${a}`;};
+const ultimoMes=ind=>Object.keys(TAXAS[ind]).sort().pop();
+
+async function buscarJSON(url){
+  for(let t=0;;t++){
+    const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);
+    try{
+      const resp=await fetch(url,{signal:ctl.signal});
       if(!resp.ok) throw new Error('HTTP '+resp.status);
       const json=await resp.json();
-      json.forEach(item=>{
-        const[,mm,aaaa]=item.data.split('/');
-        TAXAS[indice][`${aaaa}-${mm}`]=parseFloat(item.valor.replace(',','.'));
-      });
-      cursor=fim+1;
-    }
-    CARREGADO[indice]=true;
-    const chaves=Object.keys(TAXAS[indice]).sort();
-    const ult=chaves[chaves.length-1];
-    const[a,m]=ult.split('-');
-    if(dot) dot.className='status-dot ok';
-    if(txt) txt.textContent=`${NOMES[indice]} até ${MESES_N[parseInt(m)-1]}/${a}`;
-    atualizarInfoIndice();
-  }catch(err){
-    CARREGADO[indice]=false;
-    if(dot){dot.className='status-dot err';}
-    if(txt) txt.textContent=`${NOMES[indice]}: erro ao buscar`;
-    console.warn('Erro série',indice,err);
+      if(!Array.isArray(json)||!json.length) throw new Error('Resposta vazia');
+      return json;
+    }catch(e){
+      if(t>=2) throw e;
+      await new Promise(ok=>setTimeout(ok,1000*(t+1)));
+    }finally{clearTimeout(tm);}
   }
 }
+async function baixarSerie(serie,anoIni){
+  const out={},anoFim=new Date().getFullYear();
+  for(let c=anoIni;c<=anoFim;c+=10){
+    const fim=Math.min(c+9,anoFim);
+    let json;
+    try{json=await buscarJSON(`https://api.bcb.gov.br/dados/serie/bcdata.sgs.${serie}/dados?formato=json&dataInicial=01/01/${c}&dataFinal=31/12/${fim}`);}
+    catch(e){if(c===anoFim&&Object.keys(out).length) break;throw e;} // virada de década: pode ainda não haver dado do ano
+    json.forEach(item=>{
+      const[,mm,aaaa]=item.data.split('/'),v=parseFloat(String(item.valor).replace(',','.'));
+      if(!isNaN(v)) out[`${aaaa}-${mm}`]=v;
+    });
+  }
+  return out;
+}
+function salvarCopia(nome,dados){try{localStorage.setItem('calcjud_'+nome,JSON.stringify({em:new Date().toISOString(),dados}));}catch(_){}}
+function lerCopia(nome){try{return JSON.parse(localStorage.getItem('calcjud_'+nome));}catch(_){return null;}}
 
-// Busca em paralelo
-(async()=>{
-  await Promise.all(Object.keys(SERIES).map(k=>buscarSerie(k)));
-})();
+async function buscarSerie(indice){
+  const dot=document.getElementById(DOTS[indice]);
+  const txt=document.getElementById(TXTS[indice]);
+  const chave=indice+'_'+SERIES[indice];
+  let dados=null;
+  try{
+    dados=await baixarSerie(SERIES[indice],2010);
+    salvarCopia(chave,dados);
+  }catch(err){
+    console.warn('Erro série',indice,err);
+    const c=lerCopia(chave);
+    if(c&&c.dados){dados=c.dados;COPIA[indice]=new Date(c.em).toLocaleDateString('pt-BR');}
+  }
+  if(!dados){
+    FALHOU[indice]=true;
+    if(dot) dot.className='status-dot err';
+    if(txt) txt.textContent=`${NOMES[indice]}: erro ao buscar`;
+    atualizarInfoIndice();
+    return;
+  }
+  // A SELIC do mês em curso é parcial: só entra depois que o mês fecha
+  if(indice==='selic') Object.keys(dados).forEach(k=>{if(k>=ymHoje()) delete dados[k];});
+  TAXAS[indice]=dados;
+  CARREGADO[indice]=true;
+  if(dot) dot.className='status-dot '+(COPIA[indice]?'loading':'ok');
+  if(txt) txt.textContent=`${NOMES[indice]} até ${ymLabel(ultimoMes(indice))}${COPIA[indice]?' (cópia de '+COPIA[indice]+')':''}`;
+  atualizarInfoIndice();
+}
+
+// ============================================================
+//  SALÁRIO MÍNIMO (SGS 1619)
+// ============================================================
+let SM={hist:SM_HIST,ate:SM_RESERVA_ATE,fonte:'reserva do site'};
+function smAtual(){return SM.hist[SM.hist.length-1][1];}
+function renderSM(){
+  const defas=SM.ate<ymHoje();
+  document.getElementById('rpv_sm').innerHTML=`<strong>${fmtBRL(smAtual())}</strong> · ${ymLabel(SM.ate)}`+(defas?`<div style="color:var(--red);font-size:12px;margin-top:4px">⚠️ O valor de ${ymLabel(ymHoje())} ainda não está disponível aqui. Confira se houve reajuste.</div>`:'');
+  document.getElementById('sm_tbody').innerHTML=SM.hist.map(([ini,v],i)=>{
+    let fim='atual';
+    if(i<SM.hist.length-1){let[a,m]=SM.hist[i+1][0].split('-').map(Number);m--;if(!m){m=12;a--;}fim=ymLabel(`${a}-${String(m).padStart(2,'0')}`);}
+    const p=ymLabel(ini);
+    return `<tr><td>${p===fim?p:p+' — '+fim}</td><td>${v.toLocaleString('pt-BR',{minimumFractionDigits:2})}</td></tr>`;
+  }).reverse().join('');
+  document.getElementById('sm_fonte').textContent=`Fonte: Banco Central do Brasil (SGS 1619), até ${ymLabel(SM.ate)} — ${SM.fonte}.`;
+}
+async function buscarSM(){
+  try{
+    const d=await baixarSerie(1619,2020);
+    const hist=SM_HIST.filter(([k])=>k<'2020-01');
+    Object.keys(d).sort().forEach(k=>{if(!hist.length||hist[hist.length-1][1]!==d[k]) hist.push([k,d[k]]);});
+    SM={hist,ate:Object.keys(d).sort().pop(),fonte:'consulta de '+new Date().toLocaleDateString('pt-BR')};
+    salvarCopia('sm',SM);
+  }catch(err){
+    console.warn('Erro salário mínimo',err);
+    const c=lerCopia('sm');
+    if(c&&c.dados&&c.dados.ate>SM.ate) SM={...c.dados,fonte:'cópia de '+new Date(c.em).toLocaleDateString('pt-BR')};
+  }
+  renderSM();
+}
+
 
 function atualizarInfoIndice(){
   const ind=document.getElementById('indice').value;
   const el=document.getElementById('infoIndice');
   if(!el) return;
+  const selic=ind==='selic';
+  document.getElementById('tip_ini').textContent=selic?'Mês em que o tributo foi pago ou retido. A SELIC começa a contar no mês seguinte.':'Primeiro mês cuja variação entra no cálculo.';
+  document.getElementById('tip_fim').textContent=selic?'Mês da atualização ou da restituição. Nele entra 1% fixo.':'Último mês cuja variação entra no cálculo.';
+  document.getElementById('regraPeriodo').innerHTML=selic?'<strong>SELIC:</strong> no início, informe o mês do <strong>pagamento indevido</strong> (ele não entra na soma). No fim, o mês da <strong>atualização</strong> (entra com 1%).':'O mês inicial e o mês final <strong>entram</strong> no cálculo.';
+  if(FALHOU[ind]){el.textContent='✖ Não foi possível obter este índice no Banco Central. Recarregue a página para tentar de novo.';el.className='field-hint err';return;}
   if(!CARREGADO[ind]){el.textContent='Aguardando carregamento das taxas...';el.className='field-hint';return;}
   const chaves=Object.keys(TAXAS[ind]).sort();
   const ult=chaves[chaves.length-1];
@@ -1206,7 +1245,8 @@ function aplicarMascara(inp){
     try{e.target.setSelectionRange(pos+(novo.length-ant),pos+(novo.length-ant));}catch(_){}
   });
 }
-['valor','rpv_valor','hon_valor','jm_valor'].forEach(id=>{const el=document.getElementById(id);if(el)aplicarMascara(el);});
+document.getElementById('ufir_periodo').innerHTML=UFIR.map(([p,v],i)=>`<option value="${i}">${p} — R$ ${v.toLocaleString('pt-BR',{minimumFractionDigits:4})}</option>`).join('');
+['valor','rpv_valor','hon_valor','jm_valor','ufir_val'].forEach(id=>{const el=document.getElementById(id);if(el)aplicarMascara(el);});
 
 // ============================================================
 //  MÁSCARA DATA mm/aaaa
@@ -1252,22 +1292,14 @@ function listarMeses(ini,fim){
 //  ACUMULAÇÃO
 // ============================================================
 function acumular(indice,meses){
-  // Corrigir IPCA-E: replicar último valor disponível para meses sem dado
-  const tabela={...TAXAS[indice]};
-  if(indice==='ipcae'){
-    let ultimo=0;
-    meses.forEach(ym=>{
-      if(tabela[ym]!==undefined) ultimo=tabela[ym];
-      else tabela[ym]=ultimo;
-    });
-  }
+  const tabela=TAXAS[indice];
   if(!COMPOSTO[indice]){
     // SELIC simples: pula mês inicial, 1% fixo no último
     let soma=0;
     const linhas=[];
     const ms=meses.slice(1);
     ms.forEach((ym,idx)=>{
-      const t=idx===ms.length-1?1.0:(tabela[ym]!==undefined?tabela[ym]:0);
+      const t=idx===ms.length-1?1.0:tabela[ym];
       soma+=t;
       const[a,m]=ym.split('-');
       linhas.push({label:`${MESES_N[parseInt(m)-1]}/${a}`,taxa:t,acumulado:soma});
@@ -1278,7 +1310,7 @@ function acumular(indice,meses){
     let fator=1;
     const linhas=[];
     meses.forEach(ym=>{
-      const t=tabela[ym]!==undefined?tabela[ym]:0;
+      const t=tabela[ym];
       fator*=(1+t/100);
       const[a,m]=ym.split('-');
       linhas.push({label:`${MESES_N[parseInt(m)-1]}/${a}`,taxa:t,acumulado:(fator-1)*100});
@@ -1333,12 +1365,22 @@ function executarCalculo(){
   if(!ini){alert('Formato inválido no período inicial. Use mm/aaaa');return;}
   if(!fim){alert('Formato inválido no período final. Use mm/aaaa');return;}
   if(ini.key>fim.key){alert('O período inicial deve ser anterior ao final.');return;}
-  if(!CARREGADO[indice]){alert('Taxas ainda sendo carregadas. Aguarde e tente novamente.');return;}
+  if(!CARREGADO[indice]){alert(FALHOU[indice]?'Não foi possível obter este índice no Banco Central. Recarregue a página e tente de novo.':'Taxas ainda sendo carregadas. Aguarde e tente novamente.');return;}
+  if(indice==='selic'&&ini.key===fim.key){alert('Na SELIC, o mês da atualização deve ser posterior ao do pagamento.');return;}
 
   const meses=listarMeses(ini,fim);
-  const semDados=meses.filter(m=>TAXAS[indice][m]===undefined&&indice!=='ipcae');
+  const faltam=(ind,ms)=>ms.filter(m=>TAXAS[ind][m]===undefined);
+  const precisos=indice==='selic'?meses.slice(1,-1):meses;
+  const semDados=faltam(indice,precisos);
   const avFalt=document.getElementById('avisoFaltante');
-  if(semDados.length>0){avFalt.style.display='block';avFalt.innerHTML=`⚠️ <strong>Atenção:</strong> meses sem dados: <strong>${semDados.join(', ')}</strong>. Considerados com taxa 0%.`;}
+  if(semDados.length){
+    const lista=semDados.slice(0,6).map(ymLabel).join(', ')+(semDados.length>6?` e mais ${semDados.length-6}`:'');
+    avFalt.innerHTML=`⚠️ <strong>Cálculo não realizado.</strong> Não há taxa publicada de ${NOMES[indice]} para: <strong>${lista}</strong>. Último mês disponível: <strong>${ymLabel(ultimoMes(indice))}</strong>${indice==='selic'?' (a atualização pode ir até o mês seguinte a ele)':''}. Ajuste o período.`;
+    avFalt.style.display='block';
+    document.getElementById('resultadoBox').style.display='none';
+    return;
+  }
+  if(COPIA[indice]){avFalt.innerHTML=`⚠️ O Banco Central não respondeu. Cálculo feito com a cópia de <strong>${COPIA[indice]}</strong>.`;avFalt.style.display='block';}
   else avFalt.style.display='none';
 
   // Aviso período longo
@@ -1365,7 +1407,7 @@ function executarCalculo(){
 
   // Comparativo SELIC simples
   const rc=document.getElementById('res_comp');
-  if(indice==='selic'&&CARREGADO['ipca']){
+  if(indice==='selic'&&CARREGADO['ipca']&&!faltam('ipca',meses).length){
     const{taxaTotal:tx2}=acumular('ipca',meses);
     const tot2=valor*(1+tx2/100);
     document.getElementById('res_comp_label').textContent=`Referência: se pelo IPCA (${fmtPct(tx2,2)}): ${fmtBRL(tot2)}`;
@@ -1376,8 +1418,9 @@ function executarCalculo(){
   // Detalhe
   const tbody=document.getElementById('detTbody');
   tbody.innerHTML='';
+  let acAnt=0;
   linhas.forEach(l=>{
-    const corrMes=valor*l.taxa/100;
+    const corrMes=valor*(l.acumulado-acAnt)/100;acAnt=l.acumulado;
     const tr=document.createElement('tr');
     tr.innerHTML=`<td>${l.label}</td><td>${l.taxa.toFixed(4)}%</td><td>${fmtBRL(corrMes)}</td><td>${l.acumulado.toFixed(4)}%</td>`;
     tbody.appendChild(tr);
@@ -1426,7 +1469,7 @@ function toggleDetalhe(){
 
 function copiarResultado(){
   const c=window._ultimoCalculo;if(!c)return;
-  const txt=`MEMÓRIA DE CÁLCULO — ATUALIZAÇÃO MONETÁRIA JUDICIAL\nÍndice: ${c.nomeInd}\nPeríodo: ${c.periodoIni} a ${c.periodoFim}\nBase Legal: Art. 39, §4°, Lei 9.250/95\n\nValor Principal:        ${fmtBRL(c.valor)}\nTaxa Acumulada:         ${fmtPct(c.taxaTotal)}\nCorreção Apurada:       ${fmtBRL(c.correcao)}\nValor Total Atualizado: ${fmtBRL(c.total)}\n\nGerado em: ${new Date().toLocaleDateString('pt-BR')}`;
+  const txt=`MEMÓRIA DE CÁLCULO — ATUALIZAÇÃO MONETÁRIA JUDICIAL\nÍndice: ${c.nomeInd}\nPeríodo: ${c.periodoIni} a ${c.periodoFim}\n${c.indice==='selic'?'Critério: SELIC simples, do mês seguinte ao pagamento até o mês anterior à atualização, mais 1% no mês da atualização (art. 39, §4°, Lei 9.250/95)':'Critério: variações mensais acumuladas por produto, incluídos o mês inicial e o final'}\nFonte: Banco Central do Brasil, SGS ${SERIES[c.indice]}${COPIA[c.indice]?' (cópia de '+COPIA[c.indice]+')':''}\n\nValor Principal:        ${fmtBRL(c.valor)}\nTaxa Acumulada:         ${fmtPct(c.taxaTotal)}\nCorreção Apurada:       ${fmtBRL(c.correcao)}\nValor Total Atualizado: ${fmtBRL(c.total)}\n\nGerado em: ${new Date().toLocaleDateString('pt-BR')}`;
   const btn=document.getElementById('btnCopiar');
   navigator.clipboard.writeText(txt).then(()=>{btn.textContent='✅ Copiado!';btn.classList.add('copiado');setTimeout(()=>{btn.innerHTML='📋 Copiar para Petição';btn.classList.remove('copiado');},2500);}).catch(()=>alert('Selecione e copie manualmente.'));
 }
@@ -1437,8 +1480,8 @@ function copiarResultado(){
 function calcularRPV(){
   const valor=parseMoeda(document.getElementById('rpv_valor').value);
   if(!valor||valor<=0){alert('Informe o valor da execução.');return;}
-  const mult=document.getElementById('rpv_tipo').value==='especial'?40:60;
-  const teto=SALARIO_MINIMO*mult;
+  const mult=60; // União: art. 17, §1º, da Lei 10.259/2001
+  const teto=smAtual()*mult;
   const fmt=`${fmtBRL(teto)} (${mult}× salário mínimo)`;
   document.getElementById('rpv_teto1').textContent=fmt;
   document.getElementById('rpv_teto2').textContent=fmt;
@@ -1523,9 +1566,10 @@ function limparMeses(){document.getElementById('mes_ini').value='';document.getE
 function calcularUFIR(){
   const val=parseMoeda(document.getElementById('ufir_val').value);
   if(!val||val<=0){alert('Informe o valor em UFIR.');return;}
-  const resultado=val*UFIR_VALOR;
+  const[per,uv]=UFIR[document.getElementById('ufir_periodo').value];
+  const resultado=val*uv;
   document.getElementById('ufir_total').textContent=fmtBRL(resultado);
-  document.getElementById('ufir_label').textContent=`${val.toLocaleString('pt-BR',{minimumFractionDigits:2})} UFIR × R$ ${UFIR_VALOR.toFixed(4)} = ${fmtBRL(resultado)}`;
+  document.getElementById('ufir_label').textContent=`${val.toLocaleString('pt-BR',{minimumFractionDigits:2})} UFIR × R$ ${uv.toLocaleString('pt-BR',{minimumFractionDigits:4})} (${per}) = ${fmtBRL(resultado)}`;
   document.getElementById('ufirResult').classList.add('show');
 }
 function limparUFIR(){document.getElementById('ufir_val').value='';document.getElementById('ufirResult').classList.remove('show');}
@@ -1603,8 +1647,17 @@ LGPD: mensagem com dados declaratórios. Nenhum documento sensível foi transmit
 // Configurar todos os botões de e-mail
 // Cards apontam para aba serviços via onclick — sem mailto
 // Botões de faixa e TR mantêm mailto como canal de contato
-document.getElementById('btnTREmail').href=makeMailto('Revisão do FGTS pela TR','Revisão do FGTS — planilha completa pelo INPC');
 // Cards redirecionam para aba serviços via onclick (sem mailto)
+
+// ============================================================
+//  INÍCIO
+// ============================================================
+atualizarInfoIndice();
+// Busca em paralelo
+(async()=>{
+  renderSM();
+  await Promise.all([...Object.keys(SERIES).map(k=>buscarSerie(k)),buscarSM()]);
+})();
 </script>
 </body>
 </html>
